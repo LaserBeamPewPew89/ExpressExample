@@ -1,0 +1,21 @@
+<div class="admin-title">
+    <h2>Bài Viết</h2>
+    <a href="/add-post" class="button">+ Thêm bài viết</a>
+</div>
+
+<ul class="admin-posts">
+    <% data.forEach(post=> { %>
+        <li>
+            <a href="/post/<%= post._id %>">
+                <%= post.title %> &nearr;
+            </a>
+            <div class="admin-post-controls">
+                <a href="/edit-post/<%= post._id %>" class="btn">Sửa</a>
+
+                <form action="/delete-post/<%= post._id %>?_method=DELETE" method="post">
+                    <input type="submit" value="Xóa" class="btn">
+                </form>
+            </div>
+        </li>
+        <% }) %>
+</ul>
